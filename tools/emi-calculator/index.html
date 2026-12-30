@@ -1,0 +1,144 @@
+
+<html lang="te">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
+    <title>Global EMI Calculator</title>
+    <link href="https://cdn.jsdelivr.net/gh/sainathkokkonda-a11y/DC-EMI-calculator@main/style.css" rel="stylesheet"></link>
+</head>
+<body>
+<div class="global-emi-container">
+  <div class="global-emi-card">
+    <div class="global-emi-header">
+ <div class="global-emi-header">
+  <div style="text-align: center; margin-bottom: 10px;">
+    <!-- మీ SVG కోడ్ ఇక్కడ పేస్ట్ చేయండి (ఉదాహరణకు) -->
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="60" height="60">
+  <defs>
+    <linearGradient id="emiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3885d9" />
+      <stop offset="100%" stop-color="#1955a3" />
+    </linearGradient>
+    <linearGradient id="pinMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5e9ed" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#adb7c2" />
+    </linearGradient>
+    <clipPath id="emiCalClip">
+      <rect x="58" y="62" width="84" height="80" rx="9" />
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" fill="#1d252e" />
+  <g clip-path="url(#emiCalClip)">
+    <polygon points="140,66 200,126 200,200 112,200 64,140" fill="#131920" opacity="0.65" />
+  </g>
+  <rect x="58" y="62" width="84" height="80" rx="9" fill="#f3f5f7" />
+  <path d="M58,71 A9,9 0 0,1 67,62 H133 A9,9 0 0,1 142,71 V86 H58 Z" fill="#f2a924" />
+  
+  <rect x="71" y="53" width="9" height="21" rx="4.5" fill="url(#pinMetal)" />
+  <rect x="120" y="53" width="9" height="21" rx="4.5" fill="url(#pinMetal)" />
+  
+  <g fill="#2b4f78">
+    <rect x="67" y="94" width="10" height="10" rx="2" />
+    <rect x="81" y="94" width="10" height="10" rx="2" />
+    <rect x="95" y="94" width="10" height="10" rx="2" />
+    <rect x="109" y="94" width="10" height="10" rx="2" />
+    <rect x="123" y="94" width="10" height="10" rx="2" />
+    <rect x="67" y="108" width="10" height="10" rx="2" />
+    <rect x="81" y="108" width="10" height="10" rx="2" />
+    <rect x="95" y="108" width="10" height="10" rx="2" />
+    <rect x="67" y="122" width="10" height="10" rx="2" />
+    <rect x="81" y="122" width="10" height="10" rx="2" />
+    <rect x="95" y="122" width="10" height="10" rx="2" />
+  </g>
+  
+  <circle cx="127" cy="124" r="23" fill="#1d252e" />
+  <circle cx="127" cy="124" r="19.5" fill="url(#emiGrad)" />
+  <text x="127" y="132" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#f7b72a" text-anchor="middle">%</text>
+</svg>
+  </div>
+  <h2></h2>
+  <p></p>
+</div>
+      <h2>Global EMI Calculator v1.0.12</h2>
+      <p>Instant &amp; Professional Loan Estimator</p>
+    </div>
+    <!--more-->
+    <div class="global-emi-body">
+      <!-- లోన్ అమౌంట్ -->
+      <div class="input-group">
+        <label>Loan Amount</label>
+        <div class="input-flex-wrapper">
+          <select class="currency-select" id="currencySymbol" onchange="calculateGlobalEMI()">
+            <option value="$">$ (USD)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="£">£ (GBP)</option>
+            <option selected="" value="₹">₹ (INR)</option>
+            <option value="A$">A$ (AUD)</option>
+            <option value="C$">C$ (CAD)</option>
+            <option value="AED">AED</option>
+          </select>
+          <input class="global-input" id="loanAmount" oninput="calculateGlobalEMI()" type="number" value="1000000" />
+        </div>
+      </div>
+      <!-- వడ్డీ రేటు -->
+      <div class="input-group">
+        <label>Annual Interest Rate (%)</label>
+        <input class="global-input" id="interestRate" oninput="calculateGlobalEMI()" step="0.1" type="number" value="8.5" />
+      </div>
+      <!-- కాలపరిమితి (సంవత్సరాలు మరియు నెలలు) -->
+      <div class="input-group">
+        <label>Loan Tenure</label>
+        <div class="tenure-flex">
+          <div class="tenure-box">
+            <input class="global-input" id="tenureYears" min="0" oninput="calculateGlobalEMI()" placeholder="Years" type="number" value="5" />
+            <span style="color: #1565c0; font-size: 11px; font-weight: 600;">Years</span>
+          </div>
+          <div class="tenure-box">
+            <input class="global-input" id="tenureMonths" max="11" min="0" oninput="calculateGlobalEMI()" placeholder="Months" type="number" value="0" />
+            <span style="color: #1565c0; font-size: 11px; font-weight: 600;">Months</span>
+          </div>
+        </div>
+      </div>
+      <!-- ప్రాసెసింగ్ ఫీజు -->
+      <div class="input-group">
+        <label>Processing Fee (%) [Optional]</label>
+        <input class="global-input" id="processingFee" oninput="calculateGlobalEMI()" step="0.1" type="number" value="1" />
+      </div>
+      <!-- ఫలితాల బాక్స్ -->
+      <div class="result-box">
+        <div class="result-item highlight-emi">
+          <span class="result-label">Monthly Payment (EMI):</span>
+          <span class="result-value" id="monthlyEMI">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Principal Amount:</span>
+          <span class="result-value" id="principalAmount">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Total Interest Payable:</span>
+          <span class="result-value" id="totalInterest">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Processing Fee:</span>
+          <span class="result-value" id="procFeeAmount">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Total Payment:</span>
+          <span class="result-value" id="totalPayment">0</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-principal" id="barPrincipal" style="width: 50%;"></div>
+          <div class="progress-interest" id="barInterest" style="width: 50%;"></div>
+        </div>
+        <div class="legend-box">
+          <span>■ Principal</span>
+          <span>■ Interest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/sainathkokkonda-a11y/DC-EMI-calculator@main/script.js"></script>
+</body>
+</html><span style="font-family: arial; font-size: large;"><u><b>Complete Guide to Estimating Your Loan Payments</b></u></span><div><span style="font-family: arial; font-size: medium;"><b><br /></b><b></b></span><div><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Planning to take a loan for a new home, car, or personal needs? Managing your monthly budget effectively requires clear financial planning. The Global EMI Calculator is an instant and professional loan estimator tool designed to help you calculate your Equated Monthly Installment (EMI) quickly and accurately. Whether you want to check monthly payouts, interest charges, or processing fees, this tool simplifies complex loan calculations in seconds.</span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: arial; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><span style="background-color: white;"><b>Introduction</b></span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b><br /></b></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">The </span><span style="color: #2b00fe; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Global EMI Calculator</span><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"> is a </span><span style="color: #2b00fe; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">user-friendly</span><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">, smart online financial utility that gives you a complete breakdown of your loan repayment schedule. Before applying for any loan, it is crucial to know your monthly commitment, total interest payable, and processing charges. With this tool, you can input your loan requirements and immediately view precise financial estimates, helping you make confident and well-informed financial decisions.</span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: arial; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b>Key Features</b></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b><br /></b></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b>Instant &amp; Accurate EMI Calculation</b>:<span>&nbsp;&nbsp;</span><span style="color: #666666;">Get real-time monthly payment results as soon as you enter your loan details.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Flexible Loan Tenure Settings:<span>&nbsp;&nbsp;</span><span style="color: #666666;">Enter loan duration conveniently in both years and months.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Optional Processing Fee Estimator:<span>&nbsp; </span><span style="color: #666666;">Easily include processing charges (in percentage) to see the full financial cost of the loan.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Complete Financial Breakdown:<span>&nbsp; </span><span style="color: #666666;">Displays Principal Amount, Total Interest Payable, Processing Fee, and Total Payable Amount clearly.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Visual Progress Bar:<span>&nbsp; </span><span style="color: #666666;">Features an intuitive visual chart comparing the principal amount against the interest component for quick understanding.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Responsive &amp; Mobile-Friendly:<span>&nbsp;&nbsp;</span><span style="color: #2b00fe;">Works smoothly</span><span style="color: #666666;"> across all modern web browsers, smartphones, and desktop devices.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: arial; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b>Step-by-Step Guide</b></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Enter Loan Amount:<span>  </span><span style="color: #666666;">Input the total principal amount you plan to borrow (e.g., ₹10,00,000).</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Set Annual Interest Rate (%):<span>&nbsp; </span><span style="color: #666666;">Type the interest rate offered by your bank or financial institution (e.g., 8.5%).</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Select Loan Tenure: <span style="color: #666666;">Enter the loan tenure duration using the Years and Months input fields (e.g., 5 Years, 0 Months).</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Add Processing Fee (%) [Optional]:  <span style="color: #666666;">Input any percentage charge applicable for processing the loan (e.g., 1%).</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">View Instant Results: <span style="color: #666666;">Check the calculated box below to instantly review your Monthly Payment (EMI), along with total interest, processing charges, and the grand total payment summary.</span></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: arial; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><b>Why Choose This Tool</b></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"><br /></span></p><p dir="ltr" style="line-height: 1.38; margin-bottom: 0pt; margin-top: 0pt;"><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">Choosing the right loan estimator is essential to avoid hidden surprises during loan repayment. </span><span style="color: #2b00fe; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">The Global EMI Calculator</span><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"> stands out because it offers transparent, </span><span style="color: #2b00fe; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">error-free financial estimates</span><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;"> without complex formulas or manual math. </span><span style="color: #2b00fe; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">It saves you time</span><span style="color: #666666; font-family: &quot;Google Sans Text&quot;; font-size: 11pt; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;">, helps you compare different interest rates and tenures, and gives you complete clarity over your loan expenses. It is an indispensable tool for personal financial planning and smart borrowing!</span></p></div></div>
